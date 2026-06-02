@@ -1,0 +1,37 @@
+{
+  "name": "@multimail/ai-sdk",
+  "version": "0.1.0",
+  "description": "MultiMail tools for Vercel AI SDK — give any AI agent email capabilities",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "ai": ">=3.0.0",
+    "zod": ">=3.0.0"
+  },
+  "author": "MultiMail <dev@multimail.dev>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/multimail-dev/ai-sdk"
+  },
+  "keywords": [
+    "multimail",
+    "ai-sdk",
+    "vercel",
+    "email",
+    "tools",
+    "agents"
+  ],
+  "devDependencies": {
+    "ai": "^6.0.116",
+    "typescript": "^5.9.3",
+    "zod": "^4.3.6"
+  }
+}
