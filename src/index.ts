@@ -1,9 +1,13 @@
 import { z } from "zod";
+import { assertAllowedUrl, multimailFetch, type MultimailFetchInit } from "./tls";
 
 const DEFAULT_BASE_URL = "https://api.multimail.dev";
 
 interface MultiMailOptions {
-  /** Override the API base URL (default: https://api.multimail.dev) */
+  /**
+   * Override the API base URL (default: https://api.multimail.dev).
+   * Must be https://; plain http:// is accepted only for localhost, 127.0.0.1 and [::1].
+   */
   baseUrl?: string;
 }
 
@@ -11,10 +15,9 @@ async function mmFetch(
   apiKey: string,
   baseUrl: string,
   path: string,
-  options: RequestInit = {}
+  options: MultimailFetchInit = {}
 ): Promise<unknown> {
-  const url = `${baseUrl}${path}`;
-  const res = await fetch(url, {
+  const res = await multimailFetch(`${baseUrl}${path}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",
@@ -67,8 +70,9 @@ export function createMultiMailTools(
   options?: MultiMailOptions
 ) {
   const baseUrl = (options?.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
+  assertAllowedUrl(baseUrl, "baseUrl");
 
-  const api = (path: string, init?: RequestInit) =>
+  const api = (path: string, init?: MultimailFetchInit) =>
     mmFetch(apiKey, baseUrl, path, init);
 
   return {

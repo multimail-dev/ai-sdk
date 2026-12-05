@@ -8,6 +8,8 @@ MultiMail tools for the [Vercel AI SDK](https://sdk.vercel.ai). Give any AI agen
 npm install @multimail/ai-sdk ai zod
 ```
 
+Requires Node.js 24.7.0 or newer. The SDK talks to the MultiMail API over `node:https`, so it does not run on Edge or Cloudflare Workers runtimes.
+
 ## Quick Start
 
 ```typescript
@@ -68,6 +70,12 @@ const tools = createMultiMailTools('mm_live_...', {
   baseUrl: 'https://api-staging.multimail.dev', // optional: override API URL
 });
 ```
+
+`baseUrl` must use `https://`. Plain `http://` is accepted only for `localhost`, `127.0.0.1` and `[::1]` (local development and tests). Any other `http://` URL throws when `createMultiMailTools` is called.
+
+## Transport Security
+
+Every API call uses TLS 1.3 and offers a single key exchange: the hybrid post-quantum `X25519MLKEM768` group. A server that cannot negotiate it fails the handshake, and there is no fallback to classical X25519, P-256 or P-384. `api.multimail.dev` negotiates `X25519MLKEM768` today. Redirects are not followed, so your API key is never sent to another origin. The cryptography is Node's bundled OpenSSL (3.5 or newer, which ships ML-KEM).
 
 ## Oversight Modes
 
