@@ -9,7 +9,8 @@
   ],
   "scripts": {
     "build": "tsc",
-    "prepublishOnly": "npm run build"
+    "test": "tsc && node --test test/tls.test.mjs",
+    "prepublishOnly": "tsc"
   },
   "peerDependencies": {
     "ai": ">=3.0.0",
@@ -17,6 +18,9 @@
   },
   "author": "MultiMail <dev@multimail.dev>",
   "license": "MIT",
+  "engines": {
+    "node": ">=24.7.0"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/multimail-dev/ai-sdk"
@@ -30,6 +34,7 @@
     "agents"
   ],
   "devDependencies": {
+    "@types/node": "^24.0.0",
     "ai": "^6.0.116",
     "typescript": "^5.9.3",
     "zod": "^4.3.6"
